@@ -1,0 +1,134 @@
+ int line_num = 1;
+ int i;
+ int comment_level = 0;
+tMAIL "Mail"
+tENDMAIL "end"[\s\t\n\r" "]+"Mail"
+tSEND "send"
+tFROM "from"
+tSCHEDULE "schedule"
+tENDSCHEDULE "end"[\s\t\n\r" "]+"schedule"
+tTO "to"
+tSET "set"
+
+tCOMMA ","
+tLPR "("
+tLBR "["
+tRBR "]"
+tRPR ")"
+tAT "@"
+tCOLON ":"
+
+
+tSINGLECOMMENT "//".*[\n|<<EOF>>]?
+tSTRING \"([^"]*)\"
+tADDRESS [0-9a-zA-Z_\-](\.?[0-9a-zA-Z_\-]+)*@[0-9a-zA-Z](\-*[0-9a-zA-Z])*\.[0-9a-zA-Z](\-*[0-9a-zA-Z])*(\.[0-9a-zA-Z](\-*[0-9a-zA-Z])*)?
+tIDENT [a-zA-Z_][a-zA-Z0-9_]*
+
+t_a ([0-9][0-9][.][0-9][0-9][.][0-9][0-9][0-9][0-9])
+t_b ([0-9][0-9][\/][0-9][0-9][\/][0-9][0-9][0-9][0-9])
+t_c ([0-9][0-9][-][0-9][0-9][-][0-9][0-9][0-9][0-9])
+
+tDATE ({t_a})|({t_b})|({t_c})
+tTIME [0-9][0-9]:[0-9][0-9]
+%%
+\n line_num++;
+
+"/*" { 
+    comment_level++;
+    while (1) {
+        char c = input();
+        if (c == '\n') {
+        line_num++;
+        }
+        if (c == EOF || c == '*' && input() == '/') {
+            comment_level--;
+            if (comment_level == 0) {
+                break; 
+            }
+        }
+        if (c == '/' && input() == '*') {
+            comment_level++;
+        }
+    }
+}
+
+
+
+{tSINGLECOMMENT} {
+    line_num++;
+    printf("");
+}
+
+{tSTRING} {
+    char* lexeme = yytext;  
+    int length = yyleng;
+
+    if (length == 3) {
+        lexeme = "";
+    } else if (length > 3) {
+        lexeme++;
+        lexeme[length - 2] = '\0'; 
+    }
+    
+    printf("%d_tSTRING_(%s)\n",line_num, lexeme);
+    if (strchr(yytext, '\n') != NULL) {
+        line_num++;
+    }
+}
+
+
+{tENDMAIL} printf("%d_tENDMAIL\n",line_num);
+{tMAIL} printf("%d_tMAIL\n",line_num);
+{tFROM} printf("%d_tFROM\n",line_num);
+{tSET} printf("%d_tSET\n",line_num);
+{tTO} printf("%d_tTO\n",line_num);
+{tSEND} printf("%d_tSEND\n",line_num);
+{tENDSCHEDULE} printf("%d_tENDSCHEDULE\n",line_num);
+{tSCHEDULE} printf("%d_tSCHEDULE\n",line_num);
+{tADDRESS} printf("%d_tADDRESS_(%s)\n",line_num, yytext);
+{tIDENT} printf("%d_tIDENT_(%s)\n",line_num, yytext);
+
+{tTIME} {
+    char hour[3];
+    char minute[3];
+    strncpy(hour, yytext, 2);
+    hour[2] = '\0';
+    strncpy(minute, yytext + 3, 2);
+    minute[2] = '\0';
+
+    printf("%d_tTIME_(Hour_%s_Minute_%s)\n",line_num, hour, minute);
+}
+{tDATE} {
+    char* lexeme = yytext;
+    
+    char day[3];
+    char month[3];
+    char year[5];
+
+    strncpy(day, yytext, 2);
+    day[2] = '\0';
+
+    strncpy(month, yytext+3, 2);
+    month[2] = '\0';
+
+    strncpy(year, yytext+6, 4);
+    year[4] = '\0';
+    printf("%d_tDATE_(Day_%s_Month_%s_Year_%s)\n",line_num, day, month, year);
+    
+    
+}
+{tCOLON} printf("%d_tCOLON\n",line_num);
+{tCOMMA} printf("%d_tCOMMA\n",line_num);
+{tAT} printf("%d_tAT\n",line_num);
+{tLPR} printf("%d_tLPR\n",line_num);
+{tLBR} printf("%d_tLBR\n",line_num);
+{tRBR} printf("%d_tRBR\n",line_num);
+{tRPR} printf("%d_tRPR\n",line_num);
+\t "";
+" " "";
+. printf("%d_ILLEGAL_CHARACTER_(%s)\n",line_num,yytext);
+%%
+int main() {
+ yylex();
+ return(0);
+ } 

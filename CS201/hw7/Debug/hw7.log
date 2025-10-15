@@ -1,0 +1,19 @@
+﻿  Book.cpp
+  Source.cpp
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(51,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(61,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(63,21): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(79,22): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(82,22): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(101,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(124,21): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(127,21): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(136,51): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(140,13): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(144,14): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(151,56): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(168,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(170,21): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw7\Source.cpp(175,21): warning C4018: '<': signed/unsigned mismatch
+  Generating Code...
+  hw7.vcxproj -> C:\Users\Harun\Desktop\cs201\repos\hw7\Debug\hw7.exe

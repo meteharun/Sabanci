@@ -1,0 +1,11 @@
+﻿  Source.cpp
+C:\Users\Harun\Desktop\cs201\repos\hw4\Source.cpp(8,23): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw4\Source.cpp(10,27): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw4\Source.cpp(12,31): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw4\Source.cpp(23,27): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw4\Source.cpp(25,37): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw4\Source.cpp(143,31): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw4\Source.cpp(146,41): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw4\Source.cpp(178,27): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw4\Source.cpp(181,37): warning C4018: '<': signed/unsigned mismatch
+  hw4.vcxproj -> C:\Users\Harun\Desktop\cs201\repos\hw4\Debug\hw4.exe

@@ -1,0 +1,8 @@
+﻿  Source.cpp
+C:\Users\Harun\Desktop\cs201\repos\hw5\Source.cpp(16,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw5\Source.cpp(87,14): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw5\Source.cpp(117,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw5\Source.cpp(132,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw5\Source.cpp(141,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw5\Source.cpp(154,20): warning C4018: '<': signed/unsigned mismatch
+  hw5.vcxproj -> C:\Users\Harun\Desktop\cs201\repos\hw5\Debug\hw5.exe

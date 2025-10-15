@@ -1,0 +1,5 @@
+﻿  Source.cpp
+C:\Users\Harun\Desktop\cs201\repos\hw3\Source.cpp(9,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw3\Source.cpp(16,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\Harun\Desktop\cs201\repos\hw3\Source.cpp(33,25): warning C4018: '>': signed/unsigned mismatch
+  hw3.vcxproj -> C:\Users\Harun\Desktop\cs201\repos\hw3\Debug\hw3.exe
