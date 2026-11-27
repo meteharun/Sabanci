@@ -22,3 +22,7 @@
 	path = CS310/SUdanUCUZ
 	url = https://github.com/atahf/SUdanUCUZ.git
 	ignore = dirty
+[submodule "Summer Internship/SparePart_Predictor"]
+	path = Summer Internship/SparePart_Predictor
+	url = https://github.com/meteharun/SparePart_Predictor.git
+	ignore = dirty
