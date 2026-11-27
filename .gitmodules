@@ -1,0 +1,24 @@
+[submodule "ENS491-492/SmartPhish"]
+	path = ENS491-492/SmartPhish
+	url = https://github.com/atahf/SmartPhish.git
+	ignore = dirty
+[submodule "CS308/TFP-Frontend"]
+	path = CS308/TFP-Frontend
+	url = https://github.com/SU-CS308-22FA/Team-41-Frontend.git
+	ignore = dirty
+[submodule "CS308/TFP-Backend"]
+	path = CS308/TFP-Backend
+	url = https://github.com/SU-CS308-22FA/Team-41-Backend.git
+	ignore = dirty
+[submodule "CS306/Administration-Panel-for-Hospital"]
+	path = CS306/Administration-Panel-for-Hospital
+	url = https://github.com/edlcn/cs306db.git
+	ignore = dirty
+[submodule "PROJ201/Prerequisite-Chain-of-SU-Courses"]
+	path = PROJ201/Prerequisite-Chain-of-SU-Courses
+	url = https://github.com/edlcn/Prerequisite-Chain-of-SU-Courses.git
+	ignore = dirty
+[submodule "CS310/SUdanUCUZ"]
+	path = CS310/SUdanUCUZ
+	url = https://github.com/atahf/SUdanUCUZ.git
+	ignore = dirty
