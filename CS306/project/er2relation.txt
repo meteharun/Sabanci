@@ -1,0 +1,129 @@
+Group: GROVE
+Project Name: Database System of a Hospital (DSH)
+Members: 28610 - Ataollah Hosseinzadeh Fard
+	 27820 - Emirhan Delican
+	 27979 - Harun Akçay
+	 28126 - Yağız Kılıçarslan
+
+
+
+List of changes: 1) name added to patient
+		 2) interval deleted from stays_in
+		 3) date_discharge added to stays_in
+		 4) profession added to doctor
+
+
+
+CREATE TABLE Medicine(
+	code CHAR(4),
+	name CHAR(50),
+	price INTEGER,
+	number INTEGER,
+	PRIMARY KEY (code)
+);
+
+CREATE TABLE Patient(
+	p_id CHAR(4),
+	name CHAR(20),
+	age INTEGER,
+	height INTEGER,
+	weight INTEGER,
+	PRIMARY KEY(p_id)
+);
+
+CREATE TABLE Buys(
+	code CHAR(4),
+	p_id CHAR(4),
+	PRIMARY KEY(code, p_id),
+	FOREIGN KEY(code)
+		REFERENCES Medicine(code),
+	FOREIGN KEY (p_id)
+		REFERENCES Patient(p_id)
+);
+
+CREATE TABLE Room(
+	room_id CHAR(4),
+	type CHAR(20),
+	PRIMARY KEY(room_id)
+);
+
+CREATE TABLE Stays_in(
+	p_id CHAR(4),
+	room_id CHAR(4),
+	date_discharge DATE,
+	PRIMARY KEY(p_id, room_id),
+	FOREIGN KEY(p_id)
+		REFERENCES Patient(p_id),
+	FOREIGN KEY(room_id)
+		REFERENCES Room(room_id)
+);
+
+CREATE TABLE Employee(
+	e_id CHAR(4),
+	name CHAR(20),
+	age INTEGER,
+	salary REAL,
+	PRIMARY KEY(e_id)
+);
+
+CREATE TABLE Doctor(
+	e_id CHAR(4),
+	profession CHAR(20),
+	PRIMARY KEY(e_id),
+	FOREIGN KEY(e_id)
+		REFERENCES Employee(e_id)
+			ON DELETE CASCADE
+);
+
+CREATE TABLE Clerk(
+	e_id CHAR(4),
+	PRIMARY KEY(e_id),
+	FOREIGN KEY(e_id)
+		REFERENCES Employee(e_id)
+			ON DELETE CASCADE
+);
+
+CREATE TABLE Nurse(
+	e_id CHAR(4),
+	PRIMARY KEY(e_id),
+	FOREIGN KEY(e_id)
+		REFERENCES Employee(e_id)
+			ON DELETE CASCADE
+);
+
+CREATE TABLE Attends(
+	p_id CHAR(4),
+	e_id CHAR(4),
+	PRIMARY KEY(p_id, e_id),
+	FOREIGN KEY(p_id)
+		REFERENCES Patient(p_id),
+	FOREIGN KEY(e_id)
+		REFERENCES Doctor(e_id)
+);
+
+CREATE TABLE Record(
+	rec_id CHAR(4),
+	p_id CHAR(4),
+	date DATE,
+	PRIMARY KEY(rec_id)
+);
+
+CREATE TABLE Stores(
+	rec_id CHAR(4),
+	e_id CHAR(4),
+	PRIMARY KEY(rec_id, e_id),
+	FOREIGN KEY(rec_id)
+		REFERENCES Record(rec_id),
+	FOREIGN KEY(e_id)
+		REFERENCES Clerk(e_id)
+);
+
+CREATE TABLE Governs(
+	room_id CHAR(4),
+	
+	e_id CHAR(4),
+	PRIMARY KEY(room_id,e_id),
+	FOREIGN KEY(e_id)
+		REFERENCES Nurse(e_id)
+			ON DELETE CASCADE
+);

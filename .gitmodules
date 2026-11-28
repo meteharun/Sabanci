@@ -26,3 +26,7 @@
 	path = Summer Internship/SparePart_Predictor
 	url = https://github.com/meteharun/SparePart_Predictor.git
 	ignore = dirty
+[submodule "CS408/TicTacToe-Network"]
+	path = CS408/TicTacToe-Network
+	url = https://github.com/akifisitan/TicTacToe-Network.git
+	ignore = dirty

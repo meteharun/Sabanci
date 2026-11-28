@@ -1,0 +1,129 @@
+# Your code
+def most_used_bigram(filename):
+  mytext = ""
+  with open(filename) as f:
+    mylist = f.readlines()
+
+  for line in mylist:
+    mytext += line[:-1] + " "
+  
+  newlist = mytext.split(" ")
+  mydict = dict()
+
+  for i in range(len(newlist)-1):
+    bigram = newlist[i] + " " + newlist[i+1]
+
+    if bigram not in mydict:
+      mydict[bigram] = 1
+    else:
+      mydict[bigram] += 1
+    max_key = max(mydict,key=mydict.get)
+  print(max_key, mydict[max_key])
+
+most_used_bigram("best_song.txt")
+
+
+
+
+
+
+
+
+arr = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
+
+# your code
+def transpose(arr):
+  num = len(arr[0])
+  isMatrix = True
+
+  for i in arr:
+    if len(i) != num:
+      isMatrix = False
+  
+  if not isMatrix:
+    print("Not a proper matrix")
+  else:
+    transposed_arr = zip(*arr)
+    new_arr = []
+    for row in transposed_arr:
+      new_arr.append(row)
+    print(new_arr)
+     
+
+transpose(arr)
+
+
+
+
+
+
+
+
+
+
+# your code
+my_tuple = tuple(zip(TA_names,office_days,office_hours))
+
+def TA_day(TA_name):
+  for line in my_tuple:
+    if TA_name == line[0]:
+      sentence = line[1] + ", " + line[2]
+      print(sentence)
+
+TA_day("Mutlu Soruklu")
+
+
+
+# your code
+def mean_calc(mylist):
+  sum = 0
+  counter = 0
+
+  for x in mylist:
+    newlist = x.split(";")
+    inflation = float(newlist[2].replace(",","."))
+    sum += inflation
+    counter += 1
+
+  return sum/counter 
+
+with open("inflation_data.csv") as f:
+  turkey_list = []
+  germany_list = []
+
+  for line in f.readlines():
+    if line[:3] == "TUR":
+      turkey_list.append(line)
+    elif line[:3] == "DEU":
+      germany_list.append(line)
+
+  turkey_mean = mean_calc(turkey_list)  
+  germany_mean = mean_calc(germany_list)
+
+  print("Inflation for Turkey: " , turkey_mean)
+  print("Inflation for Germany: " , germany_mean)
+  print("The difference: " , turkey_mean - germany_mean)  
+
+
+
+
+
+with open("inflation_data.csv") as my_f:
+  inflation_dict = dict()
+
+  for x in my_f:
+    
+    if x[:x.find(";")] not in inflation_dict:
+      inflation_dict[x[:x.find(";")]] = float(x[x.rfind(";")+1:-1].replace(",","."))
+    else:
+      inflation_dict[x[:x.find(";")]] += float(x[x.rfind(";")+1:-1].replace(",","."))
+  
+  for y in inflation_dict:
+    inflation_dict[y] /= 5
+  print(inflation_dict)
+  min_inflation = min(inflation_dict.values())
+  min_country = ""
+  for k,v in inflation_dict.items():
+    if v == min_inflation:
+      min_country = k
+  print("The country with the minimum mean inflation rate is", min_country, "and its mean inflation rate is", min_inflation)
